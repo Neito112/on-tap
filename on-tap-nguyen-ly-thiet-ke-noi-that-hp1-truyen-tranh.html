@@ -411,6 +411,17 @@ const PAGE_TITLES = {1:"Bìa",2:"Lời nói đầu",3:"Gia đình An nhận bả
 // → khung 1773.6 × 407.
 const PLAN_W = 17736, PLAN_H = 4070;
 // Đồ đạc: w,h bằng mm. page = số trang truyện dạy kiến thức của món đó (ánh xạ nút ?).
+// RÀ SOÁT NÚT ? 2026-12-07 (user báo kệ TV mở ra trang phòng ngủ): đã đọc
+// TỪNG trang truyện (ảnh p01–p32) và đối chiếu từng món — page phải là trang
+// CÓ NHẮC TÊN món đó thật. Đã sửa 17 món: cụm khách (sofa các loại, bàn trà,
+// kệ TV) 10→13 (tr.13 là trang phòng khách: "khách sâu ≈3150 = sofa 850 +
+// bàn trà 600 + lối 900 + kệ TV 400"); bàn ăn 4/6 14→20 (tr.20 dạy chọn đồ
+// bàn ăn; tr.14 chỉ dạy lối đi quanh giường/tủ); bàn trang điểm 9→21, tủ
+// sách/ghế bành/kệ giày/bàn thờ/thảm thờ/tủ chén →21 (không trang truyện nào
+// dạy riêng — tr.21 danh mục có tên + kích thước từng món); kệ ngăn sảnh
+// 10→27 (tr.27 dạy mặt bằng tầng 1: sân để xe → sảnh → khách). Giữ nguyên
+// 21 món đã đúng: giường đôi/đơn + tab →10, tủ áo + bàn làm việc + ghế →9
+// (tr.9 dạy tủ áo sâu 600 theo vai), cụm bếp/WC →19, xe máy →28.
 // ĐỢT SỬA 2026-12-06 (user báo khay thiếu đồ chuẩn + nhiều món bé quá so với
 // mặt bằng gốc): đối chiếu lại TỪNG MÓN với mặt bằng gốc — SVG
 // 261505_HSKT_QUYNHON.svg (bản kiến trúc, lấy khung nhà + kệ sảnh) và hồ sơ
@@ -424,11 +435,11 @@ const ITEMS = [
   {id:"giuong-don",  name:"Giường đơn",      w:900,  h:2000, page:10, kind:"bed1",      src:"truyện"},
   {id:"tu-ao-1600",  name:"Tủ áo",          w:1600, h:550,  page:9,  kind:"wardrobe",  src:"hồ sơ Quy Nhơn tr.1+tr.2 — tủ áo NGỦ 1 và NGỦ 3 đo 1580×530 (làm tròn 1600×550)"},
   {id:"tu-ao-2400",  name:"Tủ áo",          w:2400, h:550,  page:9,  kind:"wardrobe",  src:"hồ sơ Quy Nhơn tr.2 — tủ áo NGỦ 2 đo 2444×533 (làm tròn 2400×550)"},
-  {id:"sofa",        name:"Sofa",            w:2000, h:850,  page:10, kind:"sofa",      src:"truyện (3 chỗ × 600 + tay vịn)"},
-  {id:"ban-tra",     name:"Bàn trà",         w:1200, h:600,  page:10, kind:"coffee",    src:"sâu 600 trong truyện; dài 1200 chuẩn"},
-  {id:"ke-tv",       name:"Kệ TV",          w:3500, h:450,  page:10, kind:"tv",        src:"hồ sơ Quy Nhơn tr.1 — kệ TV chạy dọc tường PHÒNG KHÁCH đo ~3470×450 (bản cũ 1800×400 bé hơn gốc nhiều)"},
-  {id:"ban-an-4",    name:"Bàn ăn 4 người",  w:1200, h:800,  page:14, kind:"dining4",   src:"truyện (tr.13: bàn 4 người 800×1200)"},
-  {id:"ban-an-6",    name:"Bàn ăn 6 người",  w:1750, h:800,  page:14, kind:"dining6",   src:"hồ sơ Quy Nhơn tr.1 — mặt bàn PHÒNG BẾP ĂN đo 1740×773, khung cả ghế 1811×1448 (làm tròn bàn 1750×800)"},
+  {id:"sofa",        name:"Sofa",            w:2000, h:850,  page:13, kind:"sofa",      src:"truyện (3 chỗ × 600 + tay vịn)"},
+  {id:"ban-tra",     name:"Bàn trà",         w:1200, h:600,  page:13, kind:"coffee",    src:"sâu 600 trong truyện; dài 1200 chuẩn"},
+  {id:"ke-tv",       name:"Kệ TV",          w:3500, h:450,  page:13, kind:"tv",        src:"hồ sơ Quy Nhơn tr.1 — kệ TV chạy dọc tường PHÒNG KHÁCH đo ~3470×450 (bản cũ 1800×400 bé hơn gốc nhiều)"},
+  {id:"ban-an-4",    name:"Bàn ăn 4 người",  w:1200, h:800,  page:20, kind:"dining4",   src:"truyện tr.20 — trang chọn đồ bếp/bàn ăn: bàn ăn chừa 600–760 sau ghế (bàn 1200×800 chuẩn catalogue)"},
+  {id:"ban-an-6",    name:"Bàn ăn 6 người",  w:1750, h:800,  page:20, kind:"dining6",   src:"hồ sơ Quy Nhơn tr.1 — mặt bàn PHÒNG BẾP ĂN đo 1740×773, khung cả ghế 1811×1448 (làm tròn bàn 1750×800)"},
   {id:"tu-bep",      name:"Tủ bếp",         w:2600, h:600,  page:19, kind:"counter",   src:"hồ sơ Quy Nhơn tr.1 — quầy bếp dọc tường đo 2569×601 (bản cũ 1800×600 ngắn hơn quầy gốc)"},
   {id:"tu-lanh",     name:"Tủ lạnh",         w:850,  h:700,  page:19, kind:"fridge",    src:"hồ sơ Quy Nhơn tr.1 — tủ lạnh cuối quầy bếp đo ~850×700 (bản cũ 700×700 bé hơn gốc)"},
   {id:"bep-nau",     name:"Bếp nấu",         w:550,  h:550,  page:19, kind:"cooktop",   src:"hồ sơ Quy Nhơn tr.1 — bếp 4 lò trên quầy đo 528×528 (làm tròn 550×550)"},
@@ -438,33 +449,33 @@ const ITEMS = [
   {id:"khu-tam",     name:"Khu tắm",         w:900,  h:900,  page:19, kind:"shower",    src:"truyện (tắm đứng ≥900×900)"},
   {id:"ban-lam-viec",name:"Bàn làm việc",    w:1200, h:600,  page:9,  kind:"desk",      src:"truyện (rộng 1000–1200); sâu 600 chuẩn"},
   {id:"ghe",         name:"Ghế",             w:450,  h:450,  page:9,  kind:"chair",     src:"450×450 chuẩn"},
-  {id:"tu-sach",     name:"Tủ sách",         w:1000, h:350,  page:10, kind:"bookshelf", src:"1000×350 chuẩn — trang gần nhất: cụm khách (kệ TV)"},
+  {id:"tu-sach",     name:"Tủ sách",         w:1000, h:350,  page:21, kind:"bookshelf", src:"1000×350 chuẩn — không trang truyện nào dạy riêng; danh mục tr.21 có tên + kích thước món"},
   // MỚI 2026-12-06 — hồ sơ kiến trúc Quy Nhơn (260624_Nh__Quy_Nh_n_ph_n_ki_n_tr_c.pdf):
   // đồ có trong thiết kế gốc nhưng khay 19 món chưa có. Số đo từ vector PDF
   // (tỉ lệ 0,04724 pt/mm, đo từ trục); xem PLAN-them-do-quy-nhon.md.
-  {id:"sofa-goc",    name:"Sofa góc",        w:3000, h:1600, page:10, kind:"sofaL",     src:"hồ sơ Quy Nhơn tr.1 — sofa góc PHÒNG KHÁCH đo lại 2980×1613 (đo cũ 2281×1560 thiếu cả đoạn ghế dài — đúng lỗi user báo bé quá)"},
+  {id:"sofa-goc",    name:"Sofa góc",        w:3000, h:1600, page:13, kind:"sofaL",     src:"hồ sơ Quy Nhơn tr.1 — sofa góc PHÒNG KHÁCH đo lại 2980×1613 (đo cũ 2281×1560 thiếu cả đoạn ghế dài — đúng lỗi user báo bé quá)"},
   {id:"tab-dau-giuong",name:"Tab đầu giường",w:500,  h:500,  page:10, kind:"tab",       src:"hồ sơ Quy Nhơn tr.2 — tab NGỦ 2: 531×500, NGỦ 3: 500×528 (lấy 500×500)"},
-  {id:"ban-tho",     name:"Bàn thờ",         w:1800, h:700,  page:10, kind:"bantho",    src:"hồ sơ Quy Nhơn tr.2 — bàn thờ P. THỜ 1809×701"},
-  {id:"ghe-banh",    name:"Ghế bành",        w:550,  h:500,  page:10, kind:"ghebanh",   src:"hồ sơ Quy Nhơn tr.1 — ghế bành NGỦ 1 ~536×475 (lấy 550×500)"},
+  {id:"ban-tho",     name:"Bàn thờ",         w:1800, h:700,  page:21, kind:"bantho",    src:"hồ sơ Quy Nhơn tr.2 — bàn thờ P. THỜ 1809×701"},
+  {id:"ghe-banh",    name:"Ghế bành",        w:550,  h:500,  page:21, kind:"ghebanh",   src:"hồ sơ Quy Nhơn tr.1 — ghế bành NGỦ 1 ~536×475 (lấy 550×500)"},
   // MỚI 2026-12-06 (đợt 2) — cho đủ mọi phòng (xem PLAN-them-do-dot2.md):
   // SÂN ƯỚT 0 món, BẾP+ĂN/WC/KHÁCH/NGỦ thiếu lựa chọn, lối vào không có kệ giày.
   {id:"may-rua-bat", name:"Máy rửa bát",     w:600,  h:600,  page:19, kind:"dishwasher",src:"giáo trình 4.9: rộng 450 hoặc 600, sâu 550–600 → 600×600"},
   {id:"chau-rua-mat-doi",name:"Chậu rửa mặt đôi",w:1200,h:500, page:19, kind:"basin2",  src:"giáo trình 4.10: WC phòng ngủ chính có thể bố trí 2 chậu rửa — 2×550 + khe = 1200×500"},
-  {id:"ban-tra-nho", name:"Bàn trà nhỏ",     w:900,  h:450,  page:10, kind:"coffee",    src:"hồ sơ Quy Nhơn tr.1 — bàn trà PHÒNG KHÁCH gốc ~900×450"},
-  {id:"sofa-2cho",   name:"Sofa 2 chỗ",      w:1500, h:850,  page:10, kind:"sofa",      src:"giáo trình 3.1: mỗi chỗ ≈600, sâu sofa 850 → 2 chỗ + tay vịn = 1500×850"},
+  {id:"ban-tra-nho", name:"Bàn trà nhỏ",     w:900,  h:450,  page:13, kind:"coffee",    src:"hồ sơ Quy Nhơn tr.1 — bàn trà PHÒNG KHÁCH gốc ~900×450"},
+  {id:"sofa-2cho",   name:"Sofa 2 chỗ",      w:1500, h:850,  page:13, kind:"sofa",      src:"giáo trình 3.1: mỗi chỗ ≈600, sâu sofa 850 → 2 chỗ + tay vịn = 1500×850"},
   {id:"may-giat",    name:"Máy giặt",        w:600,  h:600,  page:19, kind:"washer",    src:"thiết bị giặt chuẩn 600×600 (cùng cỡ thiết bị bếp 600, giáo trình 4.9)"},
   {id:"bon-tam",     name:"Bồn tắm",         w:1700, h:750,  page:19, kind:"bathtub",   src:"giáo trình 4.10: khu ướt có bồn tắm — bồn tắm chuẩn 1700×750; vừa WC2 1520×2780, WC3 1720×2740"},
   {id:"tu-lanh-2canh",name:"Tủ lạnh 2 cánh", w:900,  h:750,  page:19, kind:"fridge2",   src:"tủ lạnh 2 cánh chuẩn 900×750"},
-  {id:"ban-trang-diem",name:"Bàn trang điểm",w:1200, h:450,  page:9,  kind:"dressing",  src:"bàn trang điểm chuẩn 1200×450"},
-  {id:"ke-giay",     name:"Kệ giày",         w:1000, h:350,  page:10, kind:"shoerack",  src:"kệ giày chuẩn 1000×350 (sâu 350 như tủ sách)"},
-  {id:"tu-chen",     name:"Tủ chén",         w:1500, h:450,  page:14, kind:"sideboard", src:"tủ chén chuẩn 1500×450"},
+  {id:"ban-trang-diem",name:"Bàn trang điểm",w:1200, h:450,  page:21, kind:"dressing",  src:"bàn trang điểm chuẩn 1200×450"},
+  {id:"ke-giay",     name:"Kệ giày",         w:1000, h:350,  page:21, kind:"shoerack",  src:"kệ giày chuẩn 1000×350 (sâu 350 như tủ sách)"},
+  {id:"tu-chen",     name:"Tủ chén",         w:1500, h:450,  page:21, kind:"sideboard", src:"tủ chén chuẩn 1500×450"},
   {id:"ban-dao-bep", name:"Bàn đảo bếp",     w:1500, h:800,  page:19, kind:"island",    src:"giáo trình 4.8: kiểu bếp Có đảo — đảo chuẩn 1500×800"},
-  {id:"sofa-don",    name:"Sofa đơn",        w:750,  h:850,  page:10, kind:"sofa1",     src:"giáo trình 3.1: 1 chỗ ≈600 + tay vịn ≈ 750, sâu 850"},
+  {id:"sofa-don",    name:"Sofa đơn",        w:750,  h:850,  page:13, kind:"sofa1",     src:"giáo trình 3.1: 1 chỗ ≈600 + tay vịn ≈ 750, sâu 850"},
   // MỚI 2026-12-06 (đợt 3 — đối chiếu mặt bằng gốc, user báo khay thiếu đồ
   // chuẩn của mặt bằng gốc): 3 món CÓ trong nhà gốc mà khay cũ chưa có.
   {id:"xe-may",      name:"Xe máy",          w:2000, h:700,  page:28, kind:"xemay",     src:"hồ sơ Quy Nhơn tr.1 — SÂN TRƯỚC đỗ 2 xe máy, đo trên bản vẽ ~2000×700/xe (truyện tr.28: để xe ở mặt tiền)"},
-  {id:"ke-ngan-sanh",name:"Kệ ngăn sảnh",    w:2440, h:720,  page:10, kind:"kesanh",    src:"hồ sơ Quy Nhơn tr.1 + SVG kiến trúc — kệ 4 ô vòm ngăn SÂN với PHÒNG KHÁCH đo 2444×721"},
-  {id:"tham-tho",    name:"Thảm phòng thờ",  w:1550, h:1200, page:10, kind:"tham",      src:"hồ sơ Quy Nhơn tr.2 — thảm giữa P. THỜ đo 1546×1185 (làm tròn 1550×1200)"}
+  {id:"ke-ngan-sanh",name:"Kệ ngăn sảnh",    w:2440, h:720,  page:27, kind:"kesanh",    src:"hồ sơ Quy Nhơn tr.1 + SVG kiến trúc — kệ 4 ô vòm ngăn SÂN với PHÒNG KHÁCH đo 2444×721"},
+  {id:"tham-tho",    name:"Thảm phòng thờ",  w:1550, h:1200, page:21, kind:"tham",      src:"hồ sơ Quy Nhơn tr.2 — thảm giữa P. THỜ đo 1546×1185 (làm tròn 1550×1200)"}
 ];
 // Label hiển thị trên khay (mặc định là W×H; riêng bàn ăn ghi rõ bàn + ghế).
 ITEMS.forEach(it=>{ it.label = it.label || (it.w + "×" + it.h); });
