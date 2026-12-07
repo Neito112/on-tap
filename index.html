@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lưu trữ HTML</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #FAF6EF; color: #3A2E22;
+  }
+  header {
+    padding: 28px 20px 8px; max-width: 960px; margin: 0 auto;
+  }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  header p { margin: 0; color: #7A6A58; font-size: 15px; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px; }
+  .grid {
+    display: grid; gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid #E5DCCB; border-radius: 14px;
+    overflow: hidden; box-shadow: 0 1px 4px rgba(58,46,34,.08);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(58,46,34,.16); }
+  .card img {
+    display: block; width: 100%; height: auto; aspect-ratio: 600 / 424;
+    object-fit: cover; background: #EFE7D8;
+  }
+  .card-body { padding: 14px 16px 16px; }
+  .card-body h2 { font-size: 17px; margin: 0 0 6px; line-height: 1.35; }
+  .card-body p { margin: 0 0 10px; color: #7A6A58; font-size: 14px; line-height: 1.5; }
+  .meta { font-size: 12.5px; color: #9A8A76; }
+  .open {
+    display: inline-block; margin-top: 12px; padding: 8px 16px;
+    background: #2F4858; color: #fff; border-radius: 999px;
+    font-size: 14px; font-weight: 600;
+  }
+  footer {
+    max-width: 960px; margin: 0 auto; padding: 8px 20px 32px;
+    color: #9A8A76; font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lưu trữ HTML</h1>
+  <p>Các file HTML đã lưu — ấn vào một file để mở.</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" href="on-tap-nguyen-ly-thiet-ke-noi-that-hp1-truyen-tranh.html">
+      <img src="cover.jpg" alt="Bìa sách: Ôn tập Nguyên lý thiết kế nội thất — Câu truyện thiết kế">
+      <div class="card-body">
+        <h2>Ôn tập Nguyên lý thiết kế nội thất — Câu truyện thiết kế</h2>
+        <p>Sách tương tác 32 trang. Đáp án làm mờ, ấn vào mới hiện. Bài tập kéo-thả bố trí mặt bằng nhà liên kế 17736 × 4070.</p>
+        <div class="meta">HTML · 1 file · mở bằng trình duyệt là dùng được</div>
+        <span class="open">Mở sách →</span>
+      </div>
+    </a>
+  </div>
+</main>
+<footer>Thêm file mới bằng cách tải file HTML lên repo này, rồi thêm một thẻ như trên vào trang này.</footer>
+</body>
+</html>
