@@ -9,7 +9,13 @@
 <!-- BẢN 1 FILE TỰ CHỨA: KHÔNG còn link Google Fonts — chữ hiển thị bằng
      font hệ thống (font-family đã có sẵn system-ui, -apple-system,
      'Segoe UI', sans-serif làm dự phòng), mở offline vẫn hiện chữ. -->
-<!-- TẠO LẠI SẠCH 2026-12-06 (theo yêu cầu user): build lại từ chính nội
+<!-- BUILD LẠI 2026-12-07 (theo yêu cầu user): build lại từ chính nội
+     dung live hiện tại, KHÔNG đổi nội dung/bố cục/hành vi — chỉ để hệ
+     thống nhận bản mới nhất cho link công khai (32 trang; trang 21
+     Catalogue 5 tờ; khay bài tập 38 món; làm mờ đáp án 25 trang, 47 ô
+     đáp án + 24 thanh kết luận, ấn từng ô thì hiện, lật trang mờ lại;
+     layout vừa khung không cắt hình; font tải không chặn; ảnh đã nén).
+     Gốc: TẠO LẠI SẠCH 2026-12-06: build lại từ chính nội
      dung live hiện tại làm chuẩn — 32 trang truyện, trang 21 sách
      Catalogue 5 tờ (35 món + kí hiệu gốc), khay bài tập 38 món với các
      kích thước đã sửa theo mặt bằng gốc (tủ bếp 2600×600, sofa góc
@@ -142,7 +148,13 @@
   .exHead{background:var(--paper); border:2px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px;}
   .exHead h2{font-size:19px; font-weight:900; margin-bottom:6px;}
   .exHead p{font-size:14px; line-height:1.55;}
-  .exHead .hint{background:var(--yellow); border-left:4px solid var(--orange); border-radius:8px; padding:9px 11px; margin-top:9px; font-size:13.5px; line-height:1.5;}
+  .exHead p + p{margin-top:5px;}
+  .exHead .hint{background:var(--yellow); border-left:4px solid var(--orange); border-radius:8px; padding:10px 12px; margin-top:10px; font-size:13.5px; line-height:1.5;}
+  .exHead .hintHead{font-size:14px; margin-bottom:3px;}
+  .hintList{list-style:none;}
+  .hintList li{margin:5px 0;}
+  .hintList li:last-child{margin-bottom:0;}
+  .exHead .exSet{margin-top:10px;}
   .floorTabs{display:flex; gap:8px; margin-bottom:12px;}
   .floorTabs button{flex:1; min-height:48px; padding:11px; font:inherit; font-size:15px; font-weight:700; border-radius:12px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer;}
   .floorTabs button.on{background:var(--navy); color:#fff;}
@@ -160,8 +172,14 @@
   .placed.sel .ctl{display:flex;}
   .placed .ctl button{width:34px; height:34px; border-radius:50%; border:2px solid #fff; background:var(--navy); color:#fff; font-size:15px; line-height:1; cursor:pointer; box-shadow:0 2px 6px #0005; padding:0;}
   .placed .ctl button.rot{background:var(--orange);}
-  .exTools{display:flex; gap:8px; margin:12px 0;}
-  .exTools button{flex:1; min-height:48px; padding:11px; font:inherit; font-size:14px; font-weight:700; border-radius:12px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer;}
+  /* Tay cầm co kéo kích thước (2026-12-07): chỉ hiện khi món đồ hình chữ
+     nhật đang được chọn — ô cam ở góc dưới-phải, kéo để đổi rộng/dài độc
+     lập. Nhãn số đo .rszLabel hiện giữa món đồ trong lúc kéo. */
+  .placed .rsz{position:absolute; right:-14px; bottom:-14px; width:28px; height:28px; border-radius:9px; border:2px solid #fff; background:var(--orange); color:#fff; font-size:15px; font-weight:900; line-height:1; display:none; align-items:center; justify-content:center; cursor:nwse-resize; box-shadow:0 2px 6px #0005; z-index:6; touch-action:none; user-select:none;}
+  .placed.sel .rsz{display:flex;}
+  .placed .rszLabel{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:var(--navy); color:#fff; font-size:12.5px; font-weight:700; padding:4px 9px; border-radius:999px; white-space:nowrap; z-index:7; display:none; pointer-events:none; box-shadow:0 2px 6px #0005;}
+  .exTools{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;}
+  .exTools button{flex:1 1 120px; min-height:48px; padding:11px; font:inherit; font-size:14px; font-weight:700; border-radius:12px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer;}
   .exTools button.warn{border-color:#B3261E; color:#B3261E;}
   .exTools button.on{background:var(--orange); color:#fff; border-color:var(--orange);}
   /* tray */
@@ -179,19 +197,26 @@
   .dragGhost{position:fixed; z-index:99; pointer-events:none; opacity:.85; filter:drop-shadow(0 6px 10px #0006);}
   .dragGhost svg{width:100%; height:100%; display:block;}
   .foot{margin-top:auto; padding-top:26px; text-align:center; font-size:12.5px; opacity:.7; line-height:1.6;}
-  /* Man hinh rong: bai tap xep MAT BANG va KHAY DO CANH NHAU — mat bang
-     hien tron trong khung xem, khay cuon doc rieng o cot phai, keo do
-     khong phai lan chuot xuong duoi moi thay khay (dung phan anh bai tap
-     cua loi "bi ep phai lan chuot"). Man hep thi xep chong nhu cu. */
-  @media (min-width:920px){
-    #exercise.show{display:grid; grid-template-columns:minmax(0,1fr) 330px; grid-template-areas:"head head" "tabs tabs" "plan traytitle" "plan tray" "tools tray"; column-gap:14px; align-items:start;}
-    #exercise .exHead{grid-area:head;}
-    #exercise .floorTabs{grid-area:tabs;}
-    #exercise .planBox{grid-area:plan;}
-    #exercise .exTools{grid-area:tools;}
-    #exercise .trayTitle{grid-area:traytitle; margin:0 2px 8px;}
-    #exercise #tray{grid-area:tray; overflow-y:auto; max-height:356px; padding-right:2px; align-self:stretch;}
-  }
+  /* KHAY AN + NUT CHON DO (2026-12-07, user doi huong sau khi che bo cuc
+     2 cot "lech": khay chia doi man hinh lam mat bang nho va khay bi cat
+     cut o duoi). Nay MAT BANG CHiEM TOAN CHIEU RONG o moi co man hinh;
+     khay mac dinh AN, chi mo thanh panel truot (drawer) tu phai khi an
+     nut "Chon do" (icon cuon sach) o hang nut duoi mat bang — nut o ngoai
+     mat bang nen khong che gi. Bat dau keo 1 mon thi khay tu dong dong
+     lai de mat bang hien tron; dong khay thi mat bang lai lon nhu cu. */
+  .exTools button.pickBtn{background:var(--orange); border-color:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; gap:8px;}
+  .exTools button.pickBtn svg{width:20px; height:20px; flex:none;}
+  .exTools button.pickBtn:active{transform:scale(.97);}
+  #trayBackdrop{position:fixed; inset:0; background:rgba(31,42,46,.45); opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:70;}
+  #trayBackdrop.open{opacity:1; pointer-events:auto;}
+  #trayDrawer{position:fixed; top:0; right:0; height:100vh; height:100dvh; width:min(430px,94vw); background:var(--cream); z-index:80; box-shadow:-8px 0 28px rgba(31,42,46,.35); transform:translateX(105%); visibility:hidden; transition:transform .28s ease, visibility 0s linear .28s; display:flex; flex-direction:column;}
+  #trayDrawer.open{transform:translateX(0); visibility:visible; transition:transform .28s ease;}
+  .drawerHead{flex:none; display:flex; align-items:flex-start; gap:10px; padding:14px 14px 10px; background:var(--paper); border-bottom:2px solid var(--line);}
+  #trayDrawer .trayTitle{margin:0; flex:1;}
+  #trayCloseBtn{flex:none; width:40px; height:40px; border-radius:50%; border:2px solid var(--navy); background:#fff; color:var(--navy); font-size:20px; font-weight:900; line-height:1; cursor:pointer; padding:0;}
+  #trayCloseBtn:active{transform:scale(.92);}
+  #trayDrawer #tray{flex:1; min-height:0; overflow-y:auto; padding:12px; align-content:start;}
+  @media (prefers-reduced-motion: reduce){ #trayDrawer, #trayBackdrop{transition:none;} }
   @media (max-width:560px){
     header h1{font-size:15px;}
     .navBtn{min-width:70px; padding:9px 10px; font-size:13px;}
@@ -203,7 +228,7 @@
 <header>
   <h1>Ôn tập Nguyên lý thiết kế nội thất — Câu truyện thiết kế
     <span class="sub">Gia đình An · Nhà liên kế · Biệt thự</span></h1>
-  <button class="hbtn" id="goExerciseBtn" type="button">Bài tập kéo-thả</button>
+  <button class="hbtn" id="goExerciseBtn" type="button">Bài tập</button>
   <button class="hbtn ghost" id="goCoverBtn" type="button">Về bìa</button>
 </header>
 <div id="backBar"><span id="backBarText">Bạn đang xem lại kiến thức của món đồ.</span><button id="backToExBtn" type="button">← Quay lại bài tập</button></div>
@@ -239,15 +264,31 @@
   </section>
 
   <div id="practiceCallout">
-    <p><b>Tới lượt bạn xếp thử!</b> Khay 38 món đồ nằm trong bài tập kéo-thả — kéo giường, tủ, sofa… vào mặt bằng trống rồi xoay, xóa thoải mái.</p>
-    <button id="openExerciseBtn" type="button">Mở bài tập kéo-thả →</button>
+    <p><b>Tới lượt bạn xếp thử!</b> Mở bài tập, bấm nút <b>Chọn đồ</b> để lấy đồ trong ngăn kéo — 38 món — rồi xếp vào mặt bằng trống.</p>
+    <button id="openExerciseBtn" type="button">Mở bài tập →</button>
   </div>
 
   <section id="exercise">
     <div class="exHead">
       <h2>Bài tập: Bố trí mặt bằng nhà liên kế 17736 × 4070</h2>
-      <p>Mặt bằng trống dưới đây là nhà thật đã chia sẵn phòng: tầng trệt có sân trước, khách, bếp + ăn, ngủ 1, sân ướt và WC; tầng 1 có ngủ 2, phòng thờ, ngủ 3, WC và giếng trời. Phần cố định — tường bao, cột, thang chữ U 21 bậc — giữ nguyên; bạn tự quyết định xếp đồ nào vào phòng nào, giống như làm bài xếp mặt bằng.</p>
-      <div class="hint">Kéo đồ từ khay bên dưới vào mặt bằng. Chạm vào đồ đã đặt để xoay 90° mỗi lần (chạm 2 lần để xoay 180°) hoặc xóa. Khay có đủ bộ đồ chuẩn của chính nhà này, mọi món đều đúng kích thước đo từ mặt bằng gốc, đúng tỉ lệ với mặt bằng: xe máy + kệ ngăn sảnh cho sân trước, sofa góc 3000 + kệ TV 3500 cho phòng khách, quầy bếp 2600 + tủ lạnh 850 cho bếp, tủ áo 1600/2400 cho các phòng ngủ, thảm cho phòng thờ — xếp thử đúng như nhà mẫu ở trang 27–29 rồi tự biến tấu. Nhấn <b>(?)</b> trên món đồ để xem lại trang truyện dạy kiến thức của món đó. Ấn <b>Dim</b> để hiện kích thước của đồ đã đặt. Ấn <b>Khoảng hở</b> để hiện khoảng trống nhỏ nhất giữa các đồ, đồ với tường và đồ với thang.</div>
+      <p>Mặt bằng trống của một ngôi nhà thật, đã chia sẵn phòng:</p>
+      <p><b>Tầng trệt:</b> sân trước · phòng khách · bếp + ăn · ngủ 1 · sân ướt · WC.<br>
+      <b>Tầng 1:</b> ngủ 2 · phòng thờ · ngủ 3 · WC · giếng trời.</p>
+      <p>Phần cố định — tường bao, cột, thang chữ U 21 bậc — giữ nguyên. Bạn tự xếp đồ vào từng phòng, như làm bài xếp mặt bằng.</p>
+      <div class="hint">
+        <p class="hintHead"><b>Cách xếp đồ</b></p>
+        <ul class="hintList">
+          <li><b>Chọn đồ:</b> bấm nút <b>Chọn đồ</b> (icon cuốn sách) dưới mặt bằng để mở ngăn kéo đồ, rồi kéo món cần dùng vào mặt bằng — bắt đầu kéo, ngăn kéo tự đóng lại.</li>
+          <li><b>Di chuyển:</b> kéo đồ đã đặt tới chỗ mới.</li>
+          <li><b>Xoay:</b> chạm vào đồ để chọn, rồi bấm nút <b>↻</b> — mỗi lần xoay 90°, bấm 2 lần là xoay 180°.</li>
+          <li><b>Đổi kích thước:</b> đồ hình chữ nhật (bàn, tủ, kệ, giường, sofa…) khi được chọn có tay cầm cam <b>↘</b> ở góc — kéo để thu nhỏ hoặc kéo dài, số đo hiện ngay trong lúc kéo.</li>
+          <li><b>Xóa:</b> bấm nút <b>×</b> trên đồ đã chọn.</li>
+          <li><b>Dim:</b> hiện kích thước của đồ đã đặt.</li>
+          <li><b>Khoảng hở:</b> hiện khoảng trống nhỏ nhất giữa các đồ, giữa đồ với tường và đồ với thang.</li>
+          <li><b>Xem lại kiến thức:</b> bấm <b>(?)</b> trên món đồ trong ngăn kéo để mở trang truyện dạy về món đó.</li>
+        </ul>
+      </div>
+      <p class="exSet"><b>Bộ đồ chuẩn của nhà này</b> — mọi món đúng kích thước đo từ mặt bằng gốc, đúng tỉ lệ với mặt bằng: xe máy + kệ ngăn sảnh cho sân trước; sofa góc 3000 + kệ TV 3500 cho phòng khách; quầy bếp 2600 + tủ lạnh 850 cho bếp; tủ áo 1600/2400 cho các phòng ngủ; thảm cho phòng thờ. Xếp thử như nhà mẫu ở trang 27–29, rồi tự biến tấu.</p>
     </div>
     <div class="floorTabs">
       <button id="tabT1" type="button" class="on">Tầng 1</button>
@@ -261,15 +302,25 @@
       <div id="gapLayer"></div>
     </div>
     <div class="exTools">
+      <button id="pickBtn" type="button" class="pickBtn" title="Mở ngăn kéo đồ đạc để chọn đồ kéo vào mặt bằng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Chọn đồ</button>
       <button id="dimBtn" type="button" aria-pressed="false" title="Hiện kích thước của đồ đã đặt">Dim</button>
       <button id="gapBtn" type="button" aria-pressed="false" title="Hiện khoảng hở giữa các đồ và tường">Khoảng hở</button>
       <button id="resetFloorBtn" type="button" class="warn">Đặt lại tầng này</button>
       <button id="resetAllBtn" type="button" class="warn">Đặt lại cả hai tầng</button>
     </div>
-    <div class="trayTitle">Khay đồ đạc — chạm giữ rồi kéo vào mặt bằng
-      <small>Kích thước ghi bằng mm, đúng kích thước chuẩn trong truyện.</small></div>
-    <div id="tray"></div>
   </section>
+
+  <!-- Khay do AN mac dinh: chi mo thanh drawer truot tu phai khi an nut
+       "Chon do"; mat bang giu nguyen toan chieu rong, khong chia doi. -->
+  <div id="trayBackdrop"></div>
+  <aside id="trayDrawer" aria-hidden="true" aria-label="Ngăn kéo đồ đạc">
+    <div class="drawerHead">
+      <div class="trayTitle">Ngăn kéo đồ đạc — chạm giữ rồi kéo vào mặt bằng
+        <small>Kích thước ghi bằng mm, đúng kích thước chuẩn trong truyện.</small></div>
+      <button id="trayCloseBtn" type="button" aria-label="Đóng ngăn kéo đồ" title="Đóng ngăn kéo đồ">×</button>
+    </div>
+    <div id="tray"></div>
+  </aside>
 
   <p class="foot">Câu truyện thiết kế ôn tập Học phần 1 — Nguyên lý thiết kế nội thất.<br>Mặt bằng trống để luyện tập: nhà liên kế 17736 × 4070, thang chữ U 21 bậc, giếng trời ở tầng 1.</p>
 </main>
@@ -804,9 +855,9 @@ catWrap.addEventListener("touchend", e=>{
 }, {passive:true});
 goCatPage(1);
 
-function showStory(){ view="story"; $("#viewer").style.display=""; $("#exercise").classList.remove("show"); window.scrollTo({top:0}); document.querySelector("main").scrollTop=0; }
+function showStory(){ view="story"; closeTray(); $("#viewer").style.display=""; $("#exercise").classList.remove("show"); window.scrollTo({top:0}); document.querySelector("main").scrollTop=0; }
 function showExercise(fl){
-  view="exercise"; if(fl) floor=fl;
+  view="exercise"; closeTray(); if(fl) floor=fl;
   $("#viewer").style.display="none"; $("#practiceCallout").classList.remove("show"); $("#catalogBook").classList.remove("show"); $("#exercise").classList.add("show");
   $("#tabT1").classList.toggle("on", floor==="T1");
   $("#tabT2").classList.toggle("on", floor==="T2");
@@ -818,6 +869,15 @@ $("#openExerciseBtn").onclick = ()=>showExercise();
 $("#goCoverBtn").onclick = ()=>{ hideBackBar(); goPage(1); showStory(); };
 $("#tabT1").onclick = ()=>{ floor="T1"; showExercise(); };
 $("#tabT2").onclick = ()=>{ floor="T2"; showExercise(); };
+
+/* ---- Khay đồ dạng drawer: ẩn mặc định, mở bằng nút "Chọn đồ" ---- */
+const trayDrawer = $("#trayDrawer"), trayBackdrop = $("#trayBackdrop");
+function openTray(){ trayDrawer.classList.add("open"); trayBackdrop.classList.add("open"); trayDrawer.setAttribute("aria-hidden","false"); }
+function closeTray(){ if(!trayDrawer.classList.contains("open")) return; trayDrawer.classList.remove("open"); trayBackdrop.classList.remove("open"); trayDrawer.setAttribute("aria-hidden","true"); }
+$("#pickBtn").onclick = openTray;
+$("#trayCloseBtn").onclick = closeTray;
+trayBackdrop.addEventListener("click", closeTray);
+window.addEventListener("keydown", e=>{ if(e.key==="Escape") closeTray(); });
 
 function showBackBar(itemName){
   $("#backBarText").textContent = "Trang này dạy về " + itemName + " — xem xong nhấn nút để quay lại bài tập.";
@@ -1008,6 +1068,19 @@ $("#gapBtn").onclick = ()=>{
   $("#gapBtn").setAttribute("aria-pressed", gapOn ? "true" : "false");
   renderGapDim();
 };
+/* Co kéo kích thước (2026-12-07): chỉ các món có khung hình chữ nhật
+   (bàn, tủ, kệ, giường, sofa, bếp, thiết bị hộp…) mới có tay cầm. Món
+   không phải hình chữ nhật — sofa góc chữ L, bồn cầu và ghế bành (khung
+   elip), xe máy — giữ nguyên kích thước, không tay cầm. */
+const NON_RECT_KINDS = { sofaL:1, toilet:1, ghebanh:1, xemay:1 };
+function isResizable(it){ return !!it && !NON_RECT_KINDS[it.kind]; }
+/* Kích thước VẼ của món đã đặt: pl.w/pl.h là khung bao trên mặt bằng
+   (đã hoán đổi khi xoay 90°/270°), còn svgFor cần cỡ chưa xoay. */
+function drawItem(pl){
+  const it = itemById(pl.itemId);
+  const swapped = (pl.rot===90 || pl.rot===270);
+  return Object.assign({}, it, { w: swapped ? pl.h : pl.w, h: swapped ? pl.w : pl.h });
+}
 function renderPlaced(){
   const layer = $("#placedLayer"); layer.innerHTML = "";
   placed[floor].forEach(pl=>{
@@ -1019,14 +1092,17 @@ function renderPlaced(){
     d.style.top = (pl.y/PLAN_H*100) + "%";
     d.style.width = (pl.w/PLAN_W*100) + "%";
     d.style.height = (pl.h/PLAN_H*100) + "%";
-    d.innerHTML = svgFor(it, pl.rot) +
-      `<div class="ctl"><button type="button" class="rot" aria-label="Xoay 90 độ" title="Xoay 90°">↻</button><button type="button" class="del" aria-label="Xóa" title="Xóa">×</button></div>`;
+    d.innerHTML = svgFor(drawItem(pl), pl.rot) +
+      `<div class="ctl"><button type="button" class="rot" aria-label="Xoay 90 độ" title="Xoay 90°">↻</button><button type="button" class="del" aria-label="Xóa" title="Xóa">×</button></div>` +
+      (isResizable(it) ? `<div class="rsz" role="button" aria-label="Kéo để thay đổi kích thước" title="Kéo để thay đổi kích thước">↘</div><div class="rszLabel"></div>` : ``);
     d.addEventListener("pointerdown", ev=>startMoveDrag(ev, pl.uid));
     const rb = d.querySelector(".rot"), db = d.querySelector(".del");
     rb.addEventListener("pointerdown", ev=>ev.stopPropagation());
     db.addEventListener("pointerdown", ev=>ev.stopPropagation());
     rb.addEventListener("click", ev=>{ ev.stopPropagation(); rotatePlaced(pl.uid); });
     db.addEventListener("click", ev=>{ ev.stopPropagation(); deletePlaced(pl.uid); });
+    const rz = d.querySelector(".rsz");
+    if(rz) rz.addEventListener("pointerdown", ev=>startResizeDrag(ev, pl.uid));
     layer.appendChild(d);
   });
   renderDim();
@@ -1038,6 +1114,25 @@ function paintPlaced(pl){
   d.style.left = (pl.x/PLAN_W*100) + "%";
   d.style.top = (pl.y/PLAN_H*100) + "%";
   renderDim();
+}
+/* Vẽ lại trong lúc kéo tay cầm co kéo: đổi cỡ khung + vẽ lại kí hiệu
+   theo cỡ mới + hiện nhãn số đo sống (rộng × dài, mm) giữa món đồ.
+   Dim/Khoảng hở (nếu đang bật) cũng cập nhật theo cỡ mới ngay. */
+function paintResize(pl){
+  const d = $("#placedLayer").querySelector(`[data-uid="${pl.uid}"]`);
+  if(!d) return;
+  d.style.width = (pl.w/PLAN_W*100) + "%";
+  d.style.height = (pl.h/PLAN_H*100) + "%";
+  const old = d.querySelector("svg");
+  if(old){
+    const tmp = document.createElement("div");
+    tmp.innerHTML = svgFor(drawItem(pl), pl.rot);
+    old.replaceWith(tmp.firstChild);
+  }
+  const lab = d.querySelector(".rszLabel");
+  if(lab){ lab.textContent = pl.w + " × " + pl.h; lab.style.display = "block"; }
+  renderDim();
+  if(gapOn) renderGapDim();
 }
 function selectPlaced(uid){ selectedUid = (selectedUid===uid) ? null : uid; renderPlaced(); }
 function rotatePlaced(uid){
@@ -1107,9 +1202,33 @@ function startMoveDrag(ev, uid){
   window.addEventListener("pointermove", onDragMove);
   window.addEventListener("pointerup", onDragEnd, {once:true});
 }
+function startResizeDrag(ev, uid){
+  if(ev.button!==undefined && ev.button!==0) return;
+  const pl = placed[floor].find(o=>o.uid===uid); if(!pl) return;
+  ev.preventDefault(); ev.stopPropagation();
+  drag = { mode:"resize", uid };
+  paintResize(pl);
+  window.addEventListener("pointermove", onDragMove);
+  window.addEventListener("pointerup", onDragEnd, {once:true});
+}
 function onDragMove(ev){
   if(!drag) return;
-  if(drag.mode==="new"){ moveGhost(ev.clientX, ev.clientY); return; }
+  if(drag.mode==="resize"){
+    // Kéo tới đâu đổi tới đó: rộng và dài độc lập theo vị trí con trỏ,
+    // neo ở góc trên-trái của món đồ, làm tròn 10 mm, tối thiểu 200 mm,
+    // không vượt ra ngoài mặt bằng.
+    const p = mmFromClient(ev.clientX, ev.clientY);
+    const pl = placed[floor].find(o=>o.uid===drag.uid); if(!pl) return;
+    pl.w = clamp(Math.round((p.x - pl.x)/10)*10, 200, PLAN_W - pl.x);
+    pl.h = clamp(Math.round((p.y - pl.y)/10)*10, 200, PLAN_H - pl.y);
+    paintResize(pl);
+    return;
+  }
+  if(drag.mode==="new"){ moveGhost(ev.clientX, ev.clientY);
+    // Vua bat dau keo that (di chuyen >10px) thi dong khay ngay: mat bang
+    // hien tron toan chieu rong de tha do, ghost van o tren cung (z 99).
+    if(trayDrawer.classList.contains("open") && (Math.abs(ev.clientX-drag.sx)>10 || Math.abs(ev.clientY-drag.sy)>10)) closeTray();
+    return; }
   const p = mmFromClient(ev.clientX, ev.clientY);
   const pl = placed[floor].find(o=>o.uid===drag.uid); if(!pl) return;
   pl.x = clamp(p.x - drag.offX, 0, PLAN_W - pl.w);
@@ -1135,6 +1254,10 @@ function onDragEnd(ev){
   } else if(d.mode==="move"){
     const movedFar = Math.abs(ev.clientX-d.sx)>6 || Math.abs(ev.clientY-d.sy)>6;
     if(!movedFar) selectPlaced(d.uid);
+  } else if(d.mode==="resize"){
+    // Thả tay cầm: kích thước mới đã nằm trong pl.w/pl.h — vẽ lại trọn
+    // vẹn (ẩn nhãn số đo sống, Dim hiện đúng số đo mới).
+    renderPlaced();
   }
 }
 
